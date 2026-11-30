@@ -1,7 +1,9 @@
 'use strict';
 
 const { randomUUID } = require('node:crypto');
-const { readFile } = require('node:fs/promises');
+const { createReadStream } = require('node:fs');
+const { readFile, stat } = require('node:fs/promises');
+const { pipeline } = require('node:stream/promises');
 const { createServer } = require('node:http');
 const pathModule = require('node:path');
 const { MongoClient } = require('mongodb');
@@ -11,6 +13,7 @@ const { actions, roles, permissionMatrix, districts, provinceFor, isAnkara, isAs
 const { newMfa } = require('./mfa');
 const { resolveRoute, localNext, dashboardPaths, panelLinks, publicLinks, districtBySlug, districtPages, slugify } = require('./routes');
 const provinces = require('./provinces');
+const neighborhoodCatalog = require('./ankara-neighborhoods.json');
 
 const themes = ['Ulaşım','Çevre ve iklim','Afet yönetimi','Gençlik ve spor','Sosyal hizmetler','Kültürel miras','Kırsal kalkınma','Dijital dönüşüm','Erişilebilirlik','Kent yaşamı'];
 const fundedStatuses = ['selected', 'approved', 'active', 'done'];
@@ -83,12 +86,38 @@ function readVotingDate(value) {
   return date.toISOString();
 }
 
+const yearlyProjectLimit = 5;
+const ballotCreditLimit = 5;
+const localYear = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Istanbul', year: 'numeric' });
+const submissionActions = new Set(['Başvuru alındı', 'Taslak başvuruya dönüştürüldü']);
+
+function annualProjects(state, accountId, now = new Date()) {
+  const year = Number(localYear.format(now));
+  const previousSubmissions = new Map((state.logs || []).filter(log => submissionActions.has(log.action)).map(log => [log.id, log.when]));
+  const used = state.projects.reduce((count, project) => {
+    if (project.accountId !== accountId || project.status === 'draft') return count;
+    const timestamp = project.submittedAt ?? previousSubmissions.get(project.id) ?? project.createdAt;
+    if (timestamp == null) return count;
+    const date = new Date(timestamp);
+    return Number.isFinite(date.valueOf()) && Number(localYear.format(date)) === year ? count + 1 : count;
+  }, 0);
+  return { year, limit: yearlyProjectLimit, used, remaining: Math.max(0, yearlyProjectLimit - used) };
+}
+
+function requireProjectCredit(state, accountId, now) {
+  const quota = annualProjects(state, accountId, now);
+  if (!quota.remaining) {
+    throw new RequestError(422, `${quota.year} yılı için ${quota.limit} proje başvurusu hakkını kullandınız.`);
+  }
+}
+
 function visibleState(state, user) {
   const ballots = state.ballots || [];
   const votes = countVotes(ballots);
   const resultsPublished = state.resultsPublished === true;
   const canSeeResults = resultsPublished || ['admin', 'superadmin'].includes(user?.role);
   const currentBallot = user?.role === 'citizen' && ballots.find(ballot => ballot.accountId === user.id);
+  const selectedCredits = currentBallot?.projectIds?.length || 0;
   const projects = state.projects.flatMap(project => {
     const province = provinceFor(project);
     const ownsProject = user?.role === 'citizen' && project.accountId === user.id;
@@ -115,6 +144,13 @@ function visibleState(state, user) {
     revision, budget, limit, phase: votingPhase(state), schedule, projects, resultsPublished,
     ballot: currentBallot?.projectIds || [], submitted: currentBallot?.submitted || false,
     ballotsSubmitted: ballots.filter(ballot => ballot.submitted).length,
+    ...(user?.role === 'citizen' && {
+      annualProjects: annualProjects(state, user.id),
+      voteCredits: {
+        limit: ballotCreditLimit, selected: selectedCredits,
+        remaining: currentBallot?.submitted ? 0 : Math.max(0, ballotCreditLimit - selectedCredits),
+      },
+    }),
     logs: logs.map(({ when, role, action, id }) => ({ when, role, action, id })),
   };
 }
@@ -124,7 +160,9 @@ function applyAction(state, { action, data }, user) {
   const { role, id: accountId } = user;
   const phase = votingPhase(state);
   const project = state.projects.find(p => p.id === data.id);
-  const log = (action, id = '') => state.logs.unshift({ when: new Date().toISOString(), role, action, id, actor: accountId });
+  const now = new Date();
+  const timestamp = now.toISOString();
+  const log = (action, id = '') => state.logs.unshift({ when: timestamp, role, action, id, actor: accountId });
   const ballots = state.ballots ||= [];
   const currentBallot = role === 'citizen' && ballots.find(ballot => ballot.accountId === accountId);
   const selected = () => state.projects.filter(p => currentBallot?.projectIds.includes(p.id));
@@ -136,6 +174,7 @@ function applyAction(state, { action, data }, user) {
       requireInput(role === 'citizen');
       if (applicationsClosed) throw new RequestError(409, 'Başvuru dönemi kapalı.');
       if (data.id !== undefined) requireScope(project?.status === 'draft' && project.accountId === accountId);
+      if (action === 'apply') requireProjectCredit(state, accountId, now);
       const { province, theme } = data;
       const district = readText(data.district, 1, 80);
       requireInput(provinces.includes(province) && themes.includes(theme));
@@ -146,6 +185,7 @@ function applyAction(state, { action, data }, user) {
         neighborhood: readText(data.neighborhood, 1, 80), desc: readText(data.desc, 10, 1500),
         cost: readInteger(data.cost, 1), status: action === 'saveDraft' ? 'draft' : 'pending', note: '', progress: 0, spent: 0,
       };
+      if (action === 'apply') fields.submittedAt = timestamp;
       if (project) Object.assign(project, fields);
       else state.projects.push(fields);
       if (action === 'saveDraft') return 'Taslak kaydedildi.';
@@ -155,7 +195,9 @@ function applyAction(state, { action, data }, user) {
     case 'submitDraft':
       if (applicationsClosed) throw new RequestError(409, 'Başvuru dönemi kapalı.');
       requireScope(project?.status === 'draft' && project.accountId === accountId);
+      requireProjectCredit(state, accountId, now);
       project.status = 'pending';
+      project.submittedAt = timestamp;
       log('Taslak başvuruya dönüştürüldü', project.id);
       return 'Başvuru kaydedildi.';
     case 'deleteDraft':
@@ -216,10 +258,12 @@ function applyAction(state, { action, data }, user) {
       return 'Bütçe ve oylama takvimi kaydedildi.';
     }
     case 'pick': {
-      requireInput(role === 'citizen' && phase === 'open' && !currentBallot?.submitted && project?.status === 'eligible');
+      requireInput(role === 'citizen' && phase === 'open' && !currentBallot?.submitted && project);
       requireInput(typeof data.selected === 'boolean');
       if (data.selected && !currentBallot?.projectIds.includes(project.id)) {
         requireScope(isAnkara(project));
+        requireInput(project.status === 'eligible', 'Bu proje oylamaya açık değil.');
+        requireInput((currentBallot?.projectIds.length || 0) < ballotCreditLimit, `En fazla ${ballotCreditLimit} projeye oy verebilirsiniz.`);
         requireInput(sumCosts(selected()) + project.cost <= state.limit, 'Seçim bütçesi sınırı aşılıyor.');
         if (currentBallot) currentBallot.projectIds.push(project.id);
         else ballots.push({ accountId, projectIds: [project.id], submitted: false });
@@ -230,7 +274,8 @@ function applyAction(state, { action, data }, user) {
     case 'submitBallot': {
       const ballot = selected();
       requireInput(role === 'citizen' && phase === 'open' && currentBallot && !currentBallot.submitted && ballot.length > 0);
-      requireInput(ballot.every(p => isAnkara(p) && p.status === 'eligible') && sumCosts(ballot) <= state.limit);
+      requireInput(currentBallot.projectIds.length <= ballotCreditLimit, `En fazla ${ballotCreditLimit} projeye oy verebilirsiniz.`);
+      requireInput(ballot.length === currentBallot.projectIds.length && ballot.every(p => isAnkara(p) && p.status === 'eligible') && sumCosts(ballot) <= state.limit, 'Oy sepetindeki projeleri ve bütçe sınırını kontrol edin.');
       currentBallot.submitted = true;
       log('Pusula kaydedildi');
       return 'Oyun kaydedildi.';
@@ -520,6 +565,12 @@ async function renderSite(request, response, url) {
   );
   const data = {
     ...route, next, staffLogin,
+    ...(route.view === 'neighborhoods' && { neighborhoodCatalog: {
+      source: neighborhoodCatalog.source,
+      districts: role.role === 'district'
+        ? { [role.district]: neighborhoodCatalog.districts[role.district] }
+        : neighborhoodCatalog.districts,
+    } }),
     ...(!staffLogin && ['login','register','privacy'].includes(route.view) && { citizen: await citizenAuth.status(request) }),
     districtLinks: [...districtBySlug].map(([slug, name]) => ({ slug, name })), districtPages,
     publicLinks, panel: panelLinks[role?.role] || [], dashboard: dashboardPaths[role?.role] || null,
@@ -530,6 +581,32 @@ async function renderSite(request, response, url) {
   if (route.role || ['login','register'].includes(route.view)) response.setHeader('X-Robots-Tag', 'noindex, nofollow');
   response.writeHead(route.status || 200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': payload.length, 'Cache-Control': 'no-store' });
   response.end(request.method === 'HEAD' ? undefined : payload);
+}
+
+async function serveGuideVideo(request, response) {
+  const file = pathModule.join(__dirname, 'katilim-rehberi.mp4');
+  const { size } = await stat(file);
+  const headers = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' };
+  let start = 0;
+  let end = size - 1;
+  const range = request.headers.range;
+  if (range) {
+    const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+    if (match?.[1]) {
+      start = Number(match[1]);
+      if (match[2]) end = Math.min(end, Number(match[2]));
+    } else if (match?.[2]) {
+      start = Math.max(0, size - Number(match[2]));
+    }
+    if (!match || (!match[1] && !match[2]) || start > end) {
+      response.writeHead(416, { ...headers, 'Content-Range': `bytes */${size}` });
+      return response.end();
+    }
+    headers['Content-Range'] = `bytes ${start}-${end}/${size}`;
+  }
+  response.writeHead(range ? 206 : 200, { ...headers, 'Content-Length': end - start + 1 });
+  if (request.method === 'HEAD') return response.end();
+  await pipeline(createReadStream(file, { start, end }), response);
 }
 
 async function serve(request, response) {
@@ -543,13 +620,16 @@ async function serve(request, response) {
     }
     if (!['GET', 'HEAD'].includes(request.method)) throw new RequestError(405, 'Yöntem desteklenmiyor.');
     const filename = url.pathname.slice(1);
+    if (filename === 'katilim-rehberi.mp4') return await serveGuideVideo(request, response);
     const type = /^[a-z0-9-]+\.png$/.test(filename) ? 'image/png'
-      : /^[a-z0-9-]+\.jpg$/.test(filename) ? 'image/jpeg' : null;
+      : /^[a-z0-9-]+\.jpg$/.test(filename) ? 'image/jpeg'
+      : filename === 'mansur-yavas-portre.webp' ? 'image/webp' : null;
     if (!type) return await renderSite(request, response, url);
     const payload = await readFile(pathModule.join(__dirname, filename));
     response.writeHead(200, { 'Content-Type': type, 'Content-Length': payload.length, 'Cache-Control': 'no-cache' });
     response.end(request.method === 'HEAD' ? undefined : payload);
   } catch (error) {
+    if (response.destroyed) return;
     if (error instanceof RequestError || error instanceof CitizenError) return sendJson(response, error.status, { error: error.message });
     if (error.code === 'ENOENT') return sendJson(response, 404, { error: 'Dosya bulunamadı.' });
     console.error(error);

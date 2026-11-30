@@ -33,146 +33,132 @@ header .account-button {
 .participation-guide {
   margin-top: 24px;
   padding: clamp(16px, 3.8vw, 40px);
-  border: 1px solid #e1d3bc;
-  border-radius: 22px;
-  background: #fffcf5;
-  box-shadow: 0 10px 32px #122e4710;
+  border: 1px solid #d3dedc;
+  border-top: 4px solid #d99a3b;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at top right, #d8efeb 0%, transparent 58%),
+    linear-gradient(148deg, #fff9ed, #f9fcfb);
+  box-shadow: 0 14px 36px #142f4812;
   scroll-margin-block-start: 16px;
 }
-.participation-guide h2 {
-  margin: 0 0 4px;
-  color: var(--navy);
-  font-size: clamp(25px, 3.6vw, 40px);
-  line-height: 1.12;
-}
-.guide-intro { margin: 0 0 18px; }
-.guide-window {
-  display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.55fr);
-  overflow: hidden;
-  border: 1px solid #e8dbc3;
-  border-radius: 17px;
-  background: white;
-}
-.guide-host {
-  display: grid;
-  grid-template-rows: 1fr auto;
-  margin: 0;
-  background: #ead7b0;
-}
-.guide-host img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: cover;
-  object-position: center 34%;
-}
-.guide-host figcaption {
-  position: relative;
-  padding: 8px 14px;
-  background: var(--navy);
-  color: #fff5e3;
-  font-weight: 650;
-}
-.guide-scene {
-  align-self: center;
-  min-height: 285px;
-  padding: clamp(16px, 3vw, 34px);
-}
-.guide-scene h3 {
-  margin: 4px 0 8px;
-  color: var(--navy);
-  font-size: clamp(22px, 3vw, 34px);
-  line-height: 1.12;
-}
-.guide-scene p { margin: 0 0 14px; }
-.guide-diagram {
+.guide-heading {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 7px;
-  margin: 0 0 16px;
-  padding: 0;
-  list-style: none;
+  gap: 14px 24px;
+  margin-bottom: 22px;
 }
-.guide-diagram li {
+.participation-guide h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(28px, 4.2vw, 46px);
+  line-height: 1.08;
+}
+.guide-intro { margin: 8px 0 0; color: #3b5666; }
+.guide-brand {
+  display: block;
+  width: clamp(178px, 26vw, 275px);
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #d6e1df;
+  border-radius: 12px;
+}
+.guide-stage {
   display: grid;
-  place-items: center;
-  min-height: 38px;
-  padding: 5px 10px;
-  border: 1px solid #d0e3dc;
-  border-radius: 9px;
-  background: #edf7f2;
-  color: #144b45;
-  font-size: 13px;
-  font-weight: 750;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: clamp(10px, 1.7vw, 19px);
 }
-.guide-diagram li:last-child {
-  border-color: #efd298;
-  background: #fff1d1;
-  color: #584211;
-}
-.guide-progress {
-  height: 5px;
-  overflow: hidden;
-  margin: 14px 0;
-  border-radius: 9px;
-  background: #e4e7e2;
-}
-.guide-progress span {
+.guide-video {
   display: block;
   width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #16394e;
+  border-radius: 16px;
+  background: #122e49;
+  box-shadow: 0 8px 22px #122e4720;
+}
+.guide-art {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #a9cecc;
+  border-radius: 16px;
+  background: #daeef0;
+}
+.guide-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  background: var(--teal);
-  transform: scaleX(0);
+  object-fit: cover;
+  object-position: 51% 54%;
+}
+.guide-chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.guide-chapters button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  overflow: hidden;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #d1dfdd;
+  background: #fffefa;
+  color: var(--navy);
+  text-align: left;
+  font-size: 13px;
+}
+.guide-chapters button[aria-current="step"] {
+  border-color: #77a79d;
+  background: #e3f4ed;
+  color: #164e46;
+}
+.guide-chapters button[aria-current="step"]::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  content: "";
+  background: #207b6d;
+  transform: scaleX(var(--guide-chapter-progress, 0));
   transform-origin: left;
 }
-.guide-controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 9px 16px;
-}
-.guide-steps { gap: 6px; }
-.guide-steps button {
-  min-width: 36px;
-  min-height: 38px;
-  padding: 5px 9px;
-  border: 1px solid #d6e0db;
-  background: white;
+.guide-chapter-time { flex: none; color: #456572; font-size: 12px; font-variant-numeric: tabular-nums; }
+.guide-transcript {
+  margin-top: 15px;
+  padding: 11px 13px;
+  border: 1px solid #d1dfdd;
+  border-radius: 10px;
+  background: #fffefa;
   color: var(--navy);
 }
-.guide-steps button[aria-current="step"] {
-  border-color: var(--teal);
-  background: var(--mint);
-  color: #134d46;
-}
-.guide-announcement {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.guide-transcript summary { cursor: pointer; font-weight: 700; }
+.guide-transcript summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.guide-transcript li { margin-block: 12px; }
+.guide-transcript p { margin: 4px 0; }
+@media (max-width: 730px) {
+  .guide-stage { grid-template-columns: minmax(0, 1fr); }
+  .guide-art { aspect-ratio: 2.65; }
+  .guide-art img { object-position: 50% 59%; }
+  .guide-chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .guide-scene-content { animation: guide-slide-in .45s ease-out both; }
-  .guide-diagram li { animation: guide-slide-in .34s ease-out both; animation-delay: var(--guide-delay); }
-  .guide-window.guide-shift .guide-host img { animation: guide-portrait .55s ease-out; }
-  @keyframes guide-slide-in {
-    from { opacity: 0; transform: translateY(9px); }
-    to { opacity: 1; transform: translateY(0); }
+  .guide-art img { animation: guide-art-in 750ms ease-out both; }
+  .guide-chapters button { transition: background-color 200ms, border-color 200ms; }
+  .guide-chapters button::after { transition: transform 250ms linear; }
+  @keyframes guide-art-in {
+    from { transform: scale(1.06); opacity: .68; }
+    to { transform: scale(1); opacity: 1; }
   }
-  @keyframes guide-portrait {
-    from { transform: scale(1.035); }
-    to { transform: scale(1); }
-  }
-}
-@media (max-width: 680px) {
-  .guide-window { grid-template-columns: minmax(0, 1fr); }
-  .guide-host { grid-template-rows: minmax(0, 180px) auto; }
-  .guide-host img { object-position: center 9%; }
-  .guide-scene { min-height: 0; }
 }
 nav a {
   flex: none;
@@ -489,9 +475,7 @@ main > .section-heading p {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center 20%;
+  aspect-ratio: 1;
 }
 .mayor-portrait figcaption {
   padding: 16px 20px;
@@ -671,6 +655,91 @@ main > .section-heading p {
   }
   .roadmap-stage h3 { font-size: 16px; }
 }
+
+.faq-hero {
+  padding: clamp(24px, 5vw, 52px);
+  border-block-start: 4px solid var(--gold);
+  border-radius: 18px;
+  background: linear-gradient(125deg, #112e49, #16445b 68%, #14635f);
+  color: white;
+}
+.faq-hero .eyebrow { color: var(--gold); }
+.faq-hero h1 {
+  margin: 6px 0 22px;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.faq-search { max-width: 570px; }
+.faq-search input { border: 1px solid transparent; }
+#faq-count { margin: 8px 0 0; color: #e0edf0; font-size: 13px; }
+.faq-groups { display: grid; gap: 22px; margin-top: 24px; }
+.faq-group { padding: clamp(14px, 3vw, 26px); }
+.faq-group h2 {
+  margin: 0 0 14px;
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--gold);
+  color: var(--navy);
+  font-size: clamp(19px, 3vw, 24px);
+}
+.faq-item {
+  background: #f6f9fa;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.faq-item + .faq-item { margin-top: 8px; }
+.faq-item[open] { background: #edf7f4; border-color: #95c3b9; }
+.faq-item summary {
+  cursor: pointer;
+  padding: 13px 15px;
+  color: var(--navy);
+  font-weight: 700;
+}
+.faq-item summary::marker { color: var(--teal); }
+.faq-item summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 10px; }
+.faq-answer { padding: 0 15px 15px; }
+.faq-answer p { margin: 0; color: var(--ink); }
+.faq-answer a { display: inline-block; margin-top: 9px; font-weight: 700; }
+.faq-group[hidden], .faq-item[hidden], #faq-empty[hidden] { display: none; }
+
+.neighborhood-filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 16px 0 8px;
+}
+.neighborhood-filters .field { flex: 1 1 180px; margin: 0; }
+.neighborhood-list { display: grid; gap: 8px; }
+.neighborhood-district {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.neighborhood-district summary {
+  padding: 12px 15px;
+  color: var(--navy);
+  font-weight: 750;
+  cursor: pointer;
+}
+.neighborhood-district summary:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+.neighborhood-district summary span { margin-inline-end: 8px; }
+.neighborhood-district[open] summary { border-bottom: 1px solid var(--line); }
+.neighborhood-district ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 6px 10px;
+  margin: 0;
+  padding: 12px 15px 15px;
+  list-style: none;
+}
+.neighborhood-district li { padding: 5px 8px; border-radius: 6px; background: #f3f7f7; }
+.neighborhood-district .tag { vertical-align: middle; }
+.neighborhood-source { margin-top: 16px; }
 </style></head><body><header><a href="/" class="brand-link" aria-label="Ana sayfa"><img class="brand-logo" src="/butce-senin-ankara-logo.png" alt="Bütçe Senin Ankara – Katılımcı Bütçe Platformu" width="2172" height="724"></a><div id="account-control"></div></header><div class="workspace-status">YEREL ÇALIŞMA ALANI • RESMÎ BELEDİYE SİSTEMİ DEĞİLDİR</div><nav id="nav" aria-label="Ana menü"></nav><main id="main"></main>
 <img id="landing-banner" class="landing-banner" src="/ankara-alt-gorsel.png" width="2172" height="724" alt="Bütçe Senin Ankara, Ankara şehir silüeti ve Ankara Büyükşehir Belediyesi, Ankara Kent Konseyi, EGO ve ASKİ logoları" loading="lazy" decoding="async" hidden>
 <footer><div class="footer-links" id="footer-links" aria-label="Site bağlantıları"></div>Bütçe Senin Ankara · 2027–2050 öneri konsepti.</footer><div id="toast" role="status" aria-live="polite" hidden></div><script type="application/json" id="site-route"><!--SITE_ROUTE--></script><script>
@@ -791,7 +860,7 @@ function mayorSection() { return `<section class="mayor-message" aria-labelledby
   <h2 id="mayor-message-title">BÜTÇE SENİN ANKARA</h2>
   <div class="mayor-message-layout">
     <figure class="mayor-portrait">
-      <img src="/mansur-yavas-illustrasyon.jpg" alt="Mansur Yavaş’ın gülümseyen illüstrasyonu" width="1254" height="1254" loading="lazy" decoding="async">
+      <img src="/mansur-yavas-portre.webp" alt="Mansur Yavaş makamında, Türk bayrağının önünde" width="554" height="554" loading="lazy" decoding="async">
       <figcaption>
         <h3>Mansur Yavaş</h3>
         <p>Ankara Büyükşehir Belediye Başkanı</p>
@@ -906,222 +975,160 @@ function privacyNotice(open = false) { return `<details class="kvkk-notice" id="
 
 const guideScenes = [
   {
+    chapter: "Kayıt ve giriş",
     title: 'Kayıt ol veya giriş yap',
-    description: 'İlk gelişinde Kayıt Ol’u seç. Hesabın varsa Giriş Yap’tan devam et. Vatandaşlık doğrulaması, resmî bağlantı açıldığında e-Devlet üzerinden yapılır.',
-    diagram: ['Kayıt Ol', 'e-Devlet doğrulaması', 'Giriş Yap'],
+    description: 'Bütçe Senin Ankara’da proje önerebilir, oy kullanabilir ve yatırımları izleyebilirsin. Kayıt olmak için Kayıt Ol’u seç. Resmî doğrulama açıldığında kimliğini e-Devlet ile doğrula.',
     links: [['/kayit','Kayıt Ol'], ['/giris','Giriş Yap']],
-    duration: 8500,
+    duration: 12000,
   },
   {
+    chapter: "Vatandaş paneli",
     title: 'Vatandaş Panelini aç',
     description: 'Giriş yaptıktan sonra üstteki Panelim bağlantısını kullan. Başvurularım, Oy Sepetim ve Yatırım Takibi bölümlerini panel menüsünden açabilirsin.',
-    diagram: ['Panelim', 'Başvurularım', 'Oy Sepetim', 'Yatırım Takibi'],
     links: [['/vatandas/dashboard','Vatandaş Paneli']],
-    duration: 8000,
+    duration: 12000,
   },
   {
+    chapter: "Proje başvurusu",
     title: 'Proje fikrini gönder',
     description: 'İl, ilçe ve mahalleyi seç. Kategoriyi, fikrini ve tahmini bütçeyi gir. Ön izlemede bilgilerini kontrol edip taslağı kaydedebilir veya başvuruyu gönderebilirsin.',
-    diagram: ['Konum', 'Kategori', 'Proje bilgileri', 'Bütçe', 'Ön izleme'],
     links: [['/basvuru','Proje Başvurusu']],
-    duration: 9500,
+    duration: 12000,
   },
   {
+    chapter: "Değerlendirme",
     title: 'Başvurunun durumunu izle',
     description: 'Panelindeki Başvuru Takibi bölümünden projenin durumunu ve kurulun gerekçesini gör. Revizyon istenirse metni düzenleyip yeniden gönder.',
-    diagram: ['Başvuru Takibi', 'Kurul kararı', 'Gerekirse revizyon'],
     links: [['/vatandas/basvurular','Başvuru Takibi']],
-    duration: 7500,
+    duration: 12000,
   },
   {
+    chapter: "Oylama",
     title: 'Oyunu kullan',
     description: 'Oylama açıldığında Ankara bütçe programındaki uygun projeleri incele. Seçim sınırı içinde projeleri Oy Sepetim’e ekle, sonra pusulanı bir kez onayla.',
-    diagram: ['Oy Kullan', 'Projeleri seç', 'Oy Sepetim', 'Pusulayı onayla'],
     links: [['/oylama','Halk Oylaması']],
-    duration: 9000,
+    duration: 12000,
   },
   {
+    chapter: "Yatırım takibi",
     title: 'Sonuç ve yatırımları takip et',
     description: 'Sonuçlar yayımlandığında oy toplamlarını gör. Açık Bütçe’den onaylı yatırımların harcamalarını ve ilerlemelerini incele.',
-    diagram: ['Oylama Sonuçları', 'Açık Bütçe', 'Yatırım ilerlemesi'],
     links: [['/sonuclar','Oylama Sonuçları'], ['/acik-butce','Açık Bütçe']],
-    duration: 7500,
+    duration: 12000,
   },
 ];
 
+
+const guideOffsets = [0];
+for (const scene of guideScenes) guideOffsets.push(guideOffsets.at(-1) + scene.duration / 1000);
+
 function participationGuide(autoplay = false) {
   return `<section class="participation-guide" id="katilim-rehberi" aria-labelledby="guide-title" data-autoplay="${autoplay}">
-    <h2 id="guide-title">Katılım rehberi</h2>
-    <p class="guide-intro muted">Altı kısa sahnede kayıt, başvuru, oylama ve yatırım takibi.</p>
-    <div class="guide-window">
-      <figure class="guide-host">
-        <img src="/mansur-yavas-illustrasyon.jpg" width="1254" height="1254" loading="lazy" decoding="async" alt="Mansur Yavaş’ın gülümseyen, al yanaklı illüstrasyonu">
-        <figcaption>Mansur Yavaş · İllüstrasyon</figcaption>
+    <div class="guide-heading">
+      <div>
+        <h2 id="guide-title">Katılım Rehberi</h2>
+        <p class="guide-intro">Kayıttan yatırım takibine, 72 saniyede altı bölüm.</p>
+      </div>
+      <img class="guide-brand" src="/butce-senin-ankara-logo.png" alt="Bütçe Senin Ankara" width="2172" height="724" loading="lazy">
+    </div>
+    <div class="guide-stage">
+      <video class="guide-video" controls playsinline preload="none" src="/katilim-rehberi.mp4" poster="/katilim-rehberi-kapak.jpg" aria-label="Bütçe Senin Ankara katılım rehberi videosu">
+        <a href="/katilim-rehberi.mp4">Rehber videosunu aç</a>
+      </video>
+      <figure class="guide-art">
+        <img src="/katilimci-butce-ankara.png" alt="Anıtkabir, Ankara Kalesi ve Atakule önünde proje fikirleriyle bir araya gelen Ankaralıların illüstrasyonu" width="1448" height="1086" loading="lazy">
       </figure>
-      <div class="guide-scene"></div>
     </div>
-    <div class="guide-progress" aria-hidden="true"><span></span></div>
-    <div class="guide-controls">
-      <div class="row" role="group" aria-label="Oynatma kontrolleri">
-        <button type="button" class="secondary" data-guide-action="previous">Önceki</button>
-        <button type="button" data-guide-action="play">Oynat</button>
-        <button type="button" class="secondary" data-guide-action="next">Sonraki</button>
-      </div>
-      <div class="row guide-steps" role="group" aria-label="Sahne seçimi">
-        ${guideScenes.map((scene,index)=>`<button type="button" data-guide-step="${index}" aria-label="${index+1}. sahne, ${esc(scene.title)}">${index+1}</button>`).join('')}
-      </div>
+    <div class="guide-chapters" role="group" aria-label="Video bölümleri">
+      ${guideScenes.map((scene, index) => {
+        const seconds = guideOffsets[index];
+        const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+        return `<button type="button" data-guide-chapter="${index}"><span>${esc(scene.chapter)}</span><span class="guide-chapter-time">${time}</span></button>`;
+      }).join('')}
     </div>
-    <p class="guide-announcement" role="status" aria-live="polite"></p>
+    <details class="guide-transcript">
+      <summary>Video metni ve bağlantılar</summary>
+      <ol>${guideScenes.map(scene => `<li>
+        <strong>${esc(scene.title)}</strong>
+        <p>${esc(scene.description)}</p>
+        <div class="row">${scene.links.map(([path, label]) => `<a href="${esc(path.startsWith('/vatandas/') ? signInTo(path) : path)}">${esc(label)}</a>`).join('')}</div>
+      </li>`).join('')}</ol>
+    </details>
   </section>`;
 }
 
 function mountParticipationGuide(root) {
-  const screen = root.querySelector('.guide-scene');
-  const windowElement = root.querySelector('.guide-window');
-  const fill = root.querySelector('.guide-progress span');
-  const playback = root.querySelector('[data-guide-action="play"]');
-  const previous = root.querySelector('[data-guide-action="previous"]');
-  const next = root.querySelector('[data-guide-action="next"]');
-  const sceneButtons = [...root.querySelectorAll('[data-guide-step]')];
-  const announcement = root.querySelector('.guide-announcement');
+  const video = root.querySelector('video');
+  const chapters = [...root.querySelectorAll('[data-guide-chapter]')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const offsets = [0];
-  for (const scene of guideScenes) offsets.push(offsets.at(-1) + scene.duration);
-  const total = offsets.at(-1);
   const storageKey = 'bsa-katilim-rehberi-v1';
   let autoStart = root.dataset.autoplay === 'true';
   try { autoStart &&= !localStorage.getItem(storageKey); } catch {}
-  let observer, frame = 0, index = 0, elapsed = 0, startedAt = 0;
-  let playing = false, ended = false;
 
-  function setProgress(time) {
-    fill.style.transform = `scaleX(${Math.min(1,(offsets[index]+time)/total)})`;
-  }
-
-  function updateControls() {
-    playback.textContent = playing ? 'Duraklat' : ended ? 'Baştan oynat' : elapsed > 0 ? 'Sürdür' : 'Oynat';
-    previous.disabled = index === 0;
-    next.disabled = index === guideScenes.length-1;
-    sceneButtons.forEach((button,position) => {
-      if (position === index) button.setAttribute('aria-current','step');
+  function markChapter() {
+    const index = Math.min(chapters.length - 1, guideOffsets.findLastIndex(start => video.currentTime >= start));
+    const chapterDuration = guideOffsets[index + 1] - guideOffsets[index];
+    const progress = Math.min(1, (video.currentTime - guideOffsets[index]) / chapterDuration);
+    chapters[index].style.setProperty("--guide-chapter-progress", progress);
+    chapters.forEach((button, position) => {
+      if (position === index) button.setAttribute('aria-current', 'step');
       else button.removeAttribute('aria-current');
     });
   }
-
-  function drawScene(announce = false) {
-    const scene = guideScenes[index];
-    screen.innerHTML = `<div class="guide-scene-content">
-      <div class="eyebrow">${index+1} / ${guideScenes.length}</div>
-      <h3>${esc(scene.title)}</h3>
-      <p>${esc(scene.description)}</p>
-      <ol class="guide-diagram" role="list" aria-label="İşlem sırası">${scene.diagram.map((label,position)=>`<li style="--guide-delay:${position*75}ms">${esc(label)}</li>`).join('')}</ol>
-      <div class="row">${scene.links.map(([path,label],position)=>actionLink(path.startsWith('/vatandas/') ? signInTo(path) : path, label, position>0)).join('')}</div>
-    </div>`;
-    windowElement.classList.toggle('guide-shift', index % 2 === 1);
-    setProgress(elapsed);
-    updateControls();
-    if (announce) announcement.textContent = `${index+1}. sahne. ${scene.title}`;
-  }
-
-  function pause() {
-    if (!playing) return;
-    elapsed = Math.min(guideScenes[index].duration, elapsed + performance.now() - startedAt);
-    playing = false;
-    cancelAnimationFrame(frame);
-    setProgress(elapsed);
-    updateControls();
-  }
-
-  function tick(now) {
-    const time = elapsed + now - startedAt;
-    const duration = guideScenes[index].duration;
-    setProgress(Math.min(time,duration));
-    if (time >= duration) {
-      if (index === guideScenes.length-1) {
-        playing = false;
-        ended = true;
-        elapsed = duration;
-        updateControls();
-        return;
-      }
-      index += 1;
-      elapsed = 0;
-      startedAt = now;
-      drawScene();
-    }
-    if (playing) frame = requestAnimationFrame(tick);
-  }
-
-  function play() {
-    if (playing) return;
-    autoStart = false;
-    try { localStorage.setItem(storageKey,'1'); } catch {}
-    if (ended) {
-      index = 0;
-      elapsed = 0;
-      ended = false;
-      drawScene();
-    }
-    playing = true;
-    startedAt = performance.now();
-    updateControls();
-    frame = requestAnimationFrame(tick);
-  }
-
-  function seek(target) {
-    if (target < 0 || target >= guideScenes.length) return;
-    autoStart = false;
-    pause();
-    ended = false;
-    index = target;
-    elapsed = 0;
-    drawScene(true);
-  }
-
-  root.addEventListener('click', event => {
-    const button = event.target.closest('button');
-    if (!button || !root.contains(button)) return;
-    const action = button.dataset.guideAction;
-    if (action === 'play') return playing ? pause() : play();
-    if (action === 'previous') return seek(index-1);
-    if (action === 'next') return seek(index+1);
-    if (button.dataset.guideStep !== undefined) seek(Number(button.dataset.guideStep));
+  chapters.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      video.currentTime = guideOffsets[index];
+      markChapter();
+      video.play().catch(() => {});
+    });
   });
-
-  root.addEventListener('focusin', event => {
-    if (event.target === playback) return;
+  video.addEventListener('timeupdate', markChapter);
+  video.addEventListener('play', () => {
     autoStart = false;
-    pause();
+    try { localStorage.setItem(storageKey, '1'); } catch {}
   });
-  const pauseHidden = () => { if (document.hidden) pause(); };
-  const motionChanged = () => { if (reducedMotion.matches) pause(); };
+  const pauseHidden = () => { if (document.hidden) video.pause(); };
+  const motionChanged = () => { if (reducedMotion.matches) video.pause(); };
   document.addEventListener('visibilitychange', pauseHidden);
   reducedMotion.addEventListener('change', motionChanged);
-  if (typeof IntersectionObserver === 'function') {
-    observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) pause();
-      if (entry.intersectionRatio >= .28 && autoStart && !reducedMotion.matches && !document.hidden) play();
-    }, {threshold:[0,.28]});
-    observer.observe(root);
-  }
-
+  const observer = typeof IntersectionObserver === 'function' ? new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) video.pause();
+    if (entry.intersectionRatio >= .28 && autoStart && !reducedMotion.matches && !document.hidden) {
+      autoStart = false;
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+  }, {threshold: [0, .28]}) : null;
+  observer?.observe(video);
   root.disposeGuide = () => {
-    cancelAnimationFrame(frame);
+    video.pause();
     observer?.disconnect();
-    document.removeEventListener('visibilitychange',pauseHidden);
-    reducedMotion.removeEventListener('change',motionChanged);
+    document.removeEventListener('visibilitychange', pauseHidden);
+    reducedMotion.removeEventListener('change', motionChanged);
   };
-  drawScene();
+  markChapter();
 }
 
 function home(){return `<section class="hero"><div><div class="eyebrow">2027 PİLOT PROGRAMI · ANKARA 2050</div><h1>Ankara senin.<br>Bütçe senin.</h1><p>Türkiye’nin 81 ilinden proje öner, Ankara bütçe oylamasına katıl ve yatırımları takip et.</p><div class="row">${actionLink('/basvuru','Proje Başvurusu')}${actionLink('/oylama','Oy Kullan',true)}</div><a class="hero-guide-link" href="#katilim-rehberi">Katılım rehberini izle ↓</a></div></section>
-${participationGuide(true)}
 ${mayorSection()}
+${participationGuide(true)}
 ${participatorySection()}
 <div class="summary">${metric('İl kapsamı',num(provinces.length || 81))}${metric('Yerel bütçe tavanı',state ? money(state.budget) : '—',state?.budget === null ? 'Henüz belirlenmedi' : '')}${metric('Proje kayıtları',state ? num(state.projects.length) : '—')}${metric('Oy pusulası',state ? num(state.ballotsSubmitted) : '—')}</div>
 ${roadmapSection()}
 <section class="section">${heading('PROJELER','Başkent için fikirler','Oylamaya uygun bulunan proje kayıtları.')}<div class="grid">${(state?.projects || []).filter(p=>p.status==='eligible').slice(0,3).map(p=>projectCard(p,false)).join('')||'<div class="empty">Henüz oylamaya uygun proje kaydı yok.</div>'}</div></section>`}
-function projectCard(p,action=true){const picked=state.ballot.includes(p.id);return `<article class="card"><div class="row spread"><span class="tag">${esc(p.theme)}</span>${tag(p)}</div><h3>${esc(p.title)}</h3><div class="small muted">${esc(p.province)} · ${esc(p.district)} · ${esc(p.neighborhood)}</div><p>${esc(p.desc)}</p><div class="row spread"><strong>${money(p.cost)}</strong><span class="small muted">${p.votes===null?'':num(p.votes)+' oy'}</span></div>${action&&site.role==='citizen'&&role==='citizen'&&p.status==='eligible'&&(p.votable||picked)?`<button class="${picked?'secondary':''}" style="width:100%;margin-top:14px" data-pick="${p.id}" ${state.submitted||state.phase!=='open'?'disabled':''}>${picked?'Sepetten çıkar':'Oy sepetine ekle'}</button>`:''}</article>`}
+function projectQuotaNotice() {
+  const { year, limit, remaining } = state.annualProjects;
+  return `<p class="notice">Başvuru hakkı (${year}) · ${num(remaining)} / ${num(limit)}. Taslaklar, gönderildiğinde bu haktan düşer.</p>`;
+}
+
+function voteCreditNotice() {
+  const { limit, selected, remaining } = state.voteCredits;
+  return state.submitted
+    ? `<p class="notice">Pusulan onaylandı · ${num(selected)} oy kullanıldı.</p>`
+    : `<p class="notice">Kalan oy kredisi · ${num(remaining)} / ${num(limit)}. Sepetteki her proje 1 kredi kullanır.</p>`;
+}
+
+function projectCard(p,action=true){const picked=state.ballot.includes(p.id);return `<article class="card"><div class="row spread"><span class="tag">${esc(p.theme)}</span>${tag(p)}</div><h3>${esc(p.title)}</h3><div class="small muted">${esc(p.province)} · ${esc(p.district)} · ${esc(p.neighborhood)}</div><p>${esc(p.desc)}</p><div class="row spread"><strong>${money(p.cost)}</strong><span class="small muted">${p.votes===null?'':num(p.votes)+' oy'}</span></div>${action&&site.role==='citizen'&&role==='citizen'&&(picked || (p.status==='eligible'&&p.votable))?`<button class="${picked?'secondary':''}" style="width:100%;margin-top:14px" data-pick="${p.id}" ${state.submitted||state.phase!=='open'||(!picked && !state.voteCredits.remaining)?'disabled':''}>${picked?'Sepetten çıkar':'Oy sepetine ekle'}</button>`:''}</article>`}
 function projects() {
   const visible = state.projects.filter(p => ['eligible','selected','approved','active','done'].includes(p.status));
   const query = filter.q.toLocaleLowerCase('tr');
@@ -1130,6 +1137,7 @@ function projects() {
     && (!filter.theme || p.theme === filter.theme)
     && (!query || (p.title + ' ' + p.desc).toLocaleLowerCase('tr').includes(query)));
   return heading('PROJE KATALOĞU','Türkiye’den proje önerileri','İle ve temaya göre kamuya açık projeleri incele.')+`
+    ${state.voteCredits ? voteCreditNotice() : ''}
     <form class="toolbar" id="filters">
       <input name="q" placeholder="Proje ara" aria-label="Proje ara" value="${esc(filter.q)}">
       <select name="province" aria-label="İl seç"><option value="">Tüm iller</option>${opts(provinces,filter.province)}</select>
@@ -1151,6 +1159,7 @@ function apply() {
   if (requestedDraft && !draft) return textPage('Düzenleyebileceğiniz bir taslak bulunamadı.', actionLink('/vatandas/taslaklar','Taslaklarım'));
   const values = draft || {};
   return heading('VATANDAŞ PANELİ',site.title,'İl, ilçe ve mahalle seçimiyle başlayarak proje başvurunuzu hazırlayın.')+`
+    ${projectQuotaNotice()}
     <form id="applyForm" class="card" style="max-width:800px" novalidate>
       <p class="eyebrow" id="wizard-position"></p>
       <fieldset class="wizard-panel" data-step="1"><legend>İlçe ve mahalle seçimi</legend>
@@ -1179,7 +1188,7 @@ function apply() {
         <button type="button" class="secondary" data-act="wizardPrevious" id="wizard-previous">Geri</button>
         <button type="button" data-act="wizardNext" id="wizard-next">Devam et</button>
         <button type="submit" value="saveDraft" class="secondary" id="wizard-save">Taslağı kaydet</button>
-        <button type="submit" value="apply" id="wizard-submit">Başvuruyu gönder</button>
+        <button type="submit" value="apply" id="wizard-submit" ${state.annualProjects.remaining ? '' : 'disabled'}>Başvuruyu gönder</button>
       </div>
     </form>`;
 }
@@ -1221,8 +1230,8 @@ function validateApplication(form, first, last) {
   return true;
 }
 
-function mine(){const list=state.projects.filter(project => project.own && project.status !== 'draft');return heading('VATANDAŞ PANELİ','Başvurularım','Durum ve değerlendirme gerekçelerini takip et.')+`<div class="grid">${list.map(p=>`<div>${projectCard(p,false)}${p.note?`<div class="notice">Kurul notu: ${esc(p.note)}</div>`:''}${p.status==='revision'?`<form class="card revisionForm" data-id="${p.id}"><label>Güncellenmiş açıklama</label><textarea name="desc" required minlength="10" maxlength="1500">${esc(p.desc)}</textarea><button>Yeniden gönder</button></form>`:''}</div>`).join('')||'<div class="empty">Henüz başvurun yok. <button data-go="apply">Fikir gönder</button></div>'}</div>`}
-function ballot(){const list=state.projects.filter(p=>state.ballot.includes(p.id)),sum=list.reduce((a,p)=>a+p.cost,0);return heading('KATILIMCI BÜTÇE','Oy sepetim','Ankara bütçe programındaki projeler için tercihlerini kaydet.')+`<div class="budget"><div class="row spread"><div><div class="muted small">Seçim sınırı</div><div class="metric">${money(state.limit)}</div></div><div><div class="muted small">Kalan</div><div class="metric">${money(state.limit === null ? null : state.limit-sum)}</div></div></div><div class="bar"><i style="width:${state.limit ? Math.min(100,sum/state.limit*100) : 0}%"></i></div><div>${list.length} seçili proje · ${money(sum)}</div></div>${state.submitted?'<div class="notice">Pusulan kaydedildi. Tekrar oy kullanılamaz.</div>':state.phase==='setup'?'<div class="notice">Seçim sınırı henüz belirlenmedi. Oylama açıldığında proje seçebilirsin.</div>':state.phase==='closed'?'<div class="notice">Oylama kapalı.</div>':state.phase==='scheduled'?'<div class="notice">Oylama henüz başlamadı.</div>':''}<div class="grid">${list.map(p=>projectCard(p)).join('')||'<div class="empty">Henüz proje seçilmedi.</div>'}</div><div class="row"><button data-go="projects" class="secondary">Projeleri incele</button><button data-act="submitBallot" ${!list.length||state.submitted||state.phase!=='open'?'disabled':''}>Oyumu onayla</button></div>`}
+function mine(){const list=state.projects.filter(project => project.own && project.status !== 'draft');return heading('VATANDAŞ PANELİ','Başvurularım','Durum ve değerlendirme gerekçelerini takip et.')+`${projectQuotaNotice()}<div class="grid">${list.map(p=>`<div>${projectCard(p,false)}${p.note?`<div class="notice">Kurul notu: ${esc(p.note)}</div>`:''}${p.status==='revision'?`<form class="card revisionForm" data-id="${p.id}"><label>Güncellenmiş açıklama</label><textarea name="desc" required minlength="10" maxlength="1500">${esc(p.desc)}</textarea><button>Yeniden gönder</button></form>`:''}</div>`).join('')||'<div class="empty">Henüz başvurun yok. <button data-go="apply">Fikir gönder</button></div>'}</div>`}
+function ballot(){const list=state.projects.filter(p=>state.ballot.includes(p.id)),sum=list.reduce((a,p)=>a+p.cost,0);return heading('KATILIMCI BÜTÇE','Oy sepetim','Ankara bütçe programındaki projeler için tercihlerini kaydet.')+`${voteCreditNotice()}<div class="budget"><div class="row spread"><div><div class="muted small">Seçim sınırı</div><div class="metric">${money(state.limit)}</div></div><div><div class="muted small">Kalan</div><div class="metric">${money(state.limit === null ? null : state.limit-sum)}</div></div></div><div class="bar"><i style="width:${state.limit ? Math.min(100,sum/state.limit*100) : 0}%"></i></div><div>${list.length} seçili proje · ${money(sum)}</div></div>${state.submitted?'':state.phase==='setup'?'<div class="notice">Seçim sınırı henüz belirlenmedi. Oylama açıldığında proje seçebilirsin.</div>':state.phase==='closed'?'<div class="notice">Oylama kapalı.</div>':state.phase==='scheduled'?'<div class="notice">Oylama henüz başlamadı.</div>':''}<div class="grid">${list.map(p=>projectCard(p)).join('')||'<div class="empty">Henüz proje seçilmedi.</div>'}</div><div class="row"><button data-go="projects" class="secondary">Projeleri incele</button><button data-act="submitBallot" ${!list.length||state.submitted||state.phase!=='open'||state.voteCredits.selected>state.voteCredits.limit?'disabled':''}>Oyumu onayla</button></div>`}
 function districtsPage() {
   const selected = state.projects.filter(project => project.district === districtFocus);
   return heading('İLÇE KOORDİNASYONU','Ankara’nın 25 ilçesi','Bir ilçe seçerek başvuru ve yatırım kayıtlarını incele.')+`
@@ -1287,7 +1296,7 @@ function about() {
     actionLink('/katilimci-butce','Katılımcı bütçeyi incele'));
 }
 function requirements() {
-  return textPage('Başvuru ve oylama, e-Devlet üzerinden T.C. vatandaşlığı doğrulanmış bir hesap gerektirir. Proje başvurusunda konum, kategori, açıklama ve tahmini bütçe belirtilir. Başvuru metnine kişisel bilgi eklemeyin.',
+  return textPage('Başvuru ve oylama, e-Devlet üzerinden T.C. vatandaşlığı doğrulanmış bir hesap gerektirir. Her vatandaş hesabı Türkiye saatiyle bir takvim yılında en fazla 5 proje başvurusu gönderebilir. Proje başvurusunda konum, kategori, açıklama ve tahmini bütçe belirtilir. Başvuru metnine kişisel bilgi eklemeyin.',
     actionLink('/basvuru','Proje Başvurusu') + actionLink('/kvkk/aydinlatma-metni','KVKK Aydınlatma Metni',true));
 }
 function categories() {
@@ -1351,12 +1360,199 @@ function investments() {
 function announcements() {
   return textPage('Yayımlanmış duyuru bulunmuyor.', actionLink('/oylama','Oylama durumuna bak',true));
 }
+const faqGroups = [
+  [
+    "Genel Bilgiler",
+    [
+      [
+        "Katılımcı Bütçe Uygulaması nedir?",
+        "Katılımcı bütçe, vatandaşların belediye kaynaklarının hangi yerel ihtiyaçlara ayrılacağına katkı sunmasını sağlayan bir yöntemdir. Bütçe Senin Ankara’da vatandaşlar proje önerebilir, uygun bulunan projeleri oylayabilir ve uygulamaya alınan yatırımları takip edebilir.",
+        "/surec",
+        "Süreci inceleyin"
+      ],
+      [
+        "Ankara Büyükşehir Belediyesi neden Katılımcı Bütçe uygulamayı hedefliyor?",
+        "Program, Ankara’nın 25 ilçesindeki ihtiyaçları yaşayanların görüşleriyle belirlemeyi ve yatırım önceliklerini daha şeffaf, adil ve katılımcı biçimde şekillendirmeyi amaçlıyor."
+      ],
+      [
+        "2027 Yılı Katılımcı Bütçe Süreci nasıl işleyecek?",
+        "2027 için hedeflenen pilot süreç, proje başvuruları ile başlar. Ön ve teknik değerlendirmeyi oylama ve sonuçların açıklanması izler. Seçilen projeler bütçe ve yatırım programına alınmak üzere değerlendirilir. Uygulamaya alınan projeler izlenir ve raporlanır. Kesin tarihler duyurular sayfasında yayımlandığında takip edilebilir.",
+        "/duyurular",
+        "Duyurulara bakın"
+      ]
+    ]
+  ],
+  [
+    "Proje Başvurularının Alınması",
+    [
+      [
+        "Proje başvuru koşulları nedir?",
+        "Planlanan kayıt akışında T.C. vatandaşlığı e-Devlet üzerinden doğrulanan kişiler Türkiye’nin 81 ilinden proje önerebilir. Ankara’daki oylama için projenin Ankara’nın 25 ilçesinden birini kapsaması ve değerlendirmede uygun bulunması gerekir. Canlı başvuruların açılması resmî kimlik doğrulama entegrasyonuna bağlıdır.",
+        "/basvuru-kosullari",
+        "Başvuru koşullarını inceleyin"
+      ],
+      [
+        "Hangi alanda proje başvurusunda bulunabilirim?",
+        "Ulaşım, çevre ve iklim, afet yönetimi, gençlik ve spor, sosyal hizmetler, kültürel miras, kırsal kalkınma, dijital dönüşüm, erişilebilirlik ve kent yaşamı alanlarından birini seçebilirsiniz.",
+        "/kategoriler",
+        "Proje kategorilerini inceleyin"
+      ],
+      [
+        "Birden fazla projeyle başvurabilir miyim?",
+        "Her takvim yılında en fazla 5 ayrı proje başvurusu gönderebilirsiniz. Taslaklar ancak başvuru olarak gönderildiğinde kotaya dahil olur. Her başvuruda projenin yerini, kategorisini, çözmeyi amaçladığı sorunu ve tahmini maliyetini belirtin.",
+        "/basvuru",
+        "Başvuru adımlarını inceleyin"
+      ],
+      [
+        "Projemde değişiklik yapabilir miyim?",
+        "Taslağınızı göndermeden önce vatandaş panelinden düzenleyebilirsiniz. Gönderdiğiniz başvuru için değerlendirme ekibi revizyon isterse paneldeki notu inceleyip düzenleyerek yeniden gönderebilirsiniz."
+      ],
+      [
+        "Başvuru süresi sona erdikten sonra proje gönderebilir miyim?",
+        "Yeni başvurular ilan edilen başvuru dönemi içinde gönderilebilir. Taslak kaydetmek başvuruyu tamamlamaz. Daha önce gönderdiğiniz proje için revizyon istenirse panelinizdeki yönlendirmeyi izleyebilirsiniz.",
+        "/duyurular",
+        "Başvuru duyurularını takip edin"
+      ],
+      [
+        "Fikir maratonları nedir? Ne zaman yapılır ve nasıl katılırım?",
+        "Fikir maratonları, vatandaşların ortak bir yerel sorun etrafında fikir geliştirip bunları proje önerisine dönüştürebileceği atölyelerdir. Ankara programı için bir etkinlik ilan edilirse tarih, katılım koşulları ve kayıt adımları duyurular sayfasında paylaşılır.",
+        "/duyurular",
+        "Etkinlik duyurularını takip edin"
+      ]
+    ]
+  ],
+  [
+    "Projenin Değerlendirilmesi",
+    [
+      [
+        "Proje değerlendirme kriterleri nelerdir?",
+        "Ön değerlendirmede başvuru bilgileri ve projenin program kapsamına uygunluğu incelenir. Teknik değerlendirmede yerel ihtiyaca katkı, kamu yararı, uygulanabilirlik ve tahmini maliyet gibi konular ele alınır. Döneme ilişkin ayrıntılı ölçütler ilan edilen başvuru koşullarından takip edilebilir.",
+        "/basvuru-kosullari",
+        "Başvuru koşullarını inceleyin"
+      ],
+      [
+        "Projemin hangi aşamada elendiğini nasıl öğrenebilirim?",
+        "Vatandaş panelinde Başvurularım bölümünden projenizin güncel durumunu izleyebilirsiniz. Değerlendirme kararıyla birlikte bir gerekçe ya da revizyon notu paylaşıldıysa ilgili başvuruda görebilirsiniz.",
+        "/vatandas/basvurular",
+        "Başvurularımı görüntüleyin"
+      ]
+    ]
+  ],
+  [
+    "Projenin Oylanması",
+    [
+      [
+        "Projemi kim oylayacak?",
+        "Oylama başladığında Türkiye’nin her ilinden, kimliği doğrulanmış T.C. vatandaşı hesapları Ankara’nın 25 ilçesinde oylamaya açılan projelere oy verebilir.",
+        "/oylama",
+        "Oylama durumunu görün"
+      ],
+      [
+        "Projeler nasıl oylanacak?",
+        "Oylama açıkken uygun projeleri inceleyip desteklediklerinizi oy sepetine ekleyin. Her hesap için 5 oy kredisi vardır. Sepete eklenen her farklı proje 1 kredi kullanır. Seçim bütçesi sınırı içinde tercihlerinizi kontrol ederek pusulanızı onaylayın. Her doğrulanmış hesap dönem içinde bir kez oyunu onaylayabilir.",
+        "/oylama",
+        "Oylama sayfasına gidin"
+      ],
+      [
+        "Birleştirilmiş proje nedir?",
+        "Aynı yerde benzer bir ihtiyaca çözüm sunan önerilerin tek bir proje başlığı altında değerlendirilmesidir. Ankara platformunda proje birleştirme için etkin bir iş akışı bulunmuyor."
+      ],
+      [
+        "Projemin birleştirilip birleştirilmediğini nasıl öğrenebilirim?",
+        "Programda birleştirme uygulaması başlatılırsa ilgili başvuruların nasıl izleneceği ve kararın nasıl bildirileceği dönem duyurularında açıklanır. Mevcut başvurunuzun durumunu vatandaş panelinden izleyebilirsiniz.",
+        "/vatandas/basvurular",
+        "Başvuru durumunu takip edin"
+      ],
+      [
+        "Projemin oylamaya kaldığını nasıl öğrenebilirim?",
+        "Değerlendirme durumunu vatandaş panelindeki Başvurularım bölümünden takip edin. Oylama başladığında halk oylamasına açılan projeler Oylama sayfasında listelenir.",
+        "/oylama",
+        "Oylama sayfasına gidin"
+      ]
+    ]
+  ],
+  [
+    "Projenin Uygulanması",
+    [
+      [
+        "Projem ne zaman uygulanacak?",
+        "Seçilen projeler bütçe ve yatırım programına alınmak üzere değerlendirilir. Uygulama başlangıcı, ilgili onayların tamamlanmasına ve yatırım takvimine bağlıdır. Sonuçlar yayımlandığında Oylama Sonuçları sayfasından takip edilebilir.",
+        "/sonuclar",
+        "Oylama sonuçlarına bakın"
+      ],
+      [
+        "Projem nasıl uygulanacak?",
+        "Bütçe ve yatırım onayları tamamlanan projelerin uygulaması ilgili belediye birimlerince planlanır. Yatırım kaydı oluşturulduğunda ilerlemeyi ve yayımlanan harcama bilgilerini Açık Bütçe üzerinden takip edebilirsiniz.",
+        "/acik-butce",
+        "Açık Bütçe’yi inceleyin"
+      ],
+      [
+        "Projemin seçilmesi durumunda bir ücret alacak mıyım?",
+        "Katılımcı bütçe, seçilen projelerin uygulanması için kaynak ayırmayı amaçlar. Proje sahibine ücret veya ödül ödenmesine ilişkin bir uygulama açıklanmış değildir."
+      ]
+    ]
+  ],
+  [
+    "İzleme ve Değerlendirme",
+    [
+      [
+        "Projemin seçilmesi hâlinde uygulamayı nasıl izleyeceğim?",
+        "Vatandaş panelindeki Yatırım Takibi bölümünden yatırım kaydı açılan projelerin durumunu izleyebilirsiniz. Yayımlanan bütçe bilgileri Açık Bütçe’de, tamamlanan yatırımlar Hayata Geçen Projeler sayfasında görülebilir.",
+        "/yatirimlar",
+        "Hayata geçen projeleri inceleyin"
+      ],
+      [
+        "2027 Yılı Katılımcı Bütçe uygulaması sürecine dair görüş ve önerilerimi nasıl iletebilirim?",
+        "Görüş ve önerilerinizi İletişim sayfasındaki Başkent 153 kanalları üzerinden Ankara Büyükşehir Belediyesine iletebilirsiniz.",
+        "/iletisim",
+        "İletişim bilgilerini görüntüleyin"
+      ]
+    ]
+  ]
+];
+
 function faq() {
-  return heading('PLATFORM REHBERİ',site.title,'') + `<div class="card">
-    <details><summary>Kimler başvurabilir?</summary><p>T.C. vatandaşlığı e-Devlet üzerinden doğrulanmış hesaplar 81 ilden proje önerebilir.</p></details>
-    <details><summary>Hangi projelere oy verilebilir?</summary><p>Mevcut bütçe programı Ankara’nın 25 ilçesindeki uygun projeleri kapsar.</p></details>
-    <details><summary>Sonuçları nereden izlerim?</summary><p>Yayımlanan oy toplamlarına <a href="/sonuclar">Oylama Sonuçları</a> sayfasından ulaşabilirsiniz.</p></details>
-  </div>`;
+  const count = faqGroups.reduce((total, [, items]) => total + items.length, 0);
+  return `<section class="faq-hero" aria-labelledby="faq-title">
+    <div class="eyebrow">Bütçe Senin Ankara</div>
+    <h1 id="faq-title">Sıkça Sorulan Sorular</h1>
+    <div class="faq-search" role="search" aria-label="Sıkça sorulan sorularda arama">
+      <label for="faq-search">Soru ve cevaplarda ara</label>
+      <input id="faq-search" type="search" placeholder="Örn. başvuru, oylama, revizyon" aria-controls="faq-groups">
+      <p id="faq-count" role="status">${count} soru</p>
+    </div>
+  </section>
+  <div id="faq-groups" class="faq-groups">
+    ${faqGroups.map(([title, items], index) => `<section class="faq-group card" aria-labelledby="faq-group-${index}">
+      <h2 id="faq-group-${index}">${esc(title)}</h2>
+      ${items.map(([question, answer, path, label]) => `<details class="faq-item">
+        <summary>${esc(question)}</summary>
+        <div class="faq-answer"><p>${esc(answer)}</p>${path ? `<a href="${esc(path)}">${esc(label)}</a>` : ''}</div>
+      </details>`).join('')}
+    </section>`).join('')}
+  </div>
+  <p id="faq-empty" class="card empty" hidden>Aramanızla eşleşen soru bulunamadı.</p>`;
+}
+
+function foldSearchText(text) {
+  return text.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i');
+}
+
+function filterFaq(event) {
+  const terms = foldSearchText(event.target.value).trim().split(/\s+/).filter(Boolean);
+  let count = 0;
+  for (const group of $('faq-groups').children) {
+    let groupCount = 0;
+    for (const item of group.querySelectorAll('.faq-item')) {
+      const text = foldSearchText(item.textContent);
+      item.hidden = !terms.every(term => text.includes(term));
+      if (!item.hidden) groupCount++;
+    }
+    group.hidden = groupCount === 0;
+    count += groupCount;
+  }
+  $('faq-count').textContent = terms.length ? `${count} eşleşen soru` : `${count} soru`;
+  $('faq-empty').hidden = count !== 0;
 }
 const abb153Url = 'https://baskent153.ankara.bel.tr/';
 const abbPortalUrl = 'https://aydinlatma.ankara.bel.tr/portal/?dept=1&pref=D108C520-2DBC-4098-B9C0-112DECABF372';
@@ -1466,7 +1662,7 @@ function termsOfUse() {
       <h3>Platformun kapsamı</h3>
       <p>Bu site bağımsız bir katılımcı bütçe prototipidir. Belediyeye resmî talep veya bildirim iletmek için Başkent 153’ü kullanabilirsiniz.</p>
       <h3>Hesap ve katılım</h3>
-      <p>Başvuru ve oylama, kimliği doğrulanmış vatandaş hesabı gerektirir. Başvurulara kişisel bilgi eklemeyin. Oylamaya açık dönemde her uygun hesap bir pusula onaylayabilir.</p>
+      <p>Başvuru ve oylama, kimliği doğrulanmış vatandaş hesabı gerektirir. Başvurulara kişisel bilgi eklemeyin. Oylamaya açık dönemde her uygun hesap 5 oy kredisiyle bir pusula onaylayabilir.</p>
       <div class="row">${actionLink('/iletisim','İletişim')}${actionLink('/basvuru-kosullari','Başvuru Koşulları',true)}</div>
     </div>`;
 }
@@ -1653,9 +1849,66 @@ function scopedProjects() {
     projectGrid(state.projects);
 }
 function neighborhoods() {
-  const rows = [...new Set(state.projects.map(project=>project.district+' · '+project.neighborhood))].sort((a,b)=>a.localeCompare(b,'tr'));
-  return heading('GÖREV KAPSAMI',site.title,'Proje kayıtlarındaki mahalleler.') +
-    `<div class="card">${rows.length?'<ul>'+rows.map(row=>'<li>'+esc(row)+'</li>').join('')+'</ul>':'Henüz mahalle kaydı yok.'}</div>`;
+  const catalog = site.neighborhoodCatalog;
+  const groups = Object.entries(catalog.districts);
+  const total = groups.reduce((sum, [, names]) => sum + names.length, 0);
+  const { source } = catalog;
+  return heading('GÖREV KAPSAMI', site.title, 'Mahalleleri ilçelerine göre alfabetik olarak inceleyin.') + `
+    <section id="neighborhood-catalog" aria-label="Mahalle listesi">
+      <div class="neighborhood-filters" role="search" aria-label="Mahalle listesinde ara">
+        ${groups.length > 1 ? `<div class="field">
+          <label for="neighborhood-district">İlçe</label>
+          <select id="neighborhood-district"><option value="">Tüm ilçeler</option>${groups.map(([district]) => `<option>${esc(district)}</option>`).join('')}</select>
+        </div>` : ''}
+        <div class="field">
+          <label for="neighborhood-search">Mahalle adı</label>
+          <input id="neighborhood-search" type="search" aria-controls="neighborhood-list" autocomplete="off">
+        </div>
+      </div>
+      <p id="neighborhood-count" class="muted" role="status">${num(groups.length)} ilçe · ${num(total)} mahalle</p>
+      <div class="neighborhood-list" id="neighborhood-list">
+        ${groups.map(([district, names]) => `<details class="neighborhood-district" data-district="${esc(district)}" ${groups.length === 1 ? 'open' : ''}>
+          <summary><span>${esc(district)}</span><span class="tag" data-neighborhood-count>${num(names.length)} mahalle</span></summary>
+          <ul>${names.map(name => `<li>${esc(name)}</li>`).join('')}</ul>
+        </details>`).join('')}
+      </div>
+      <p class="card empty" id="neighborhood-empty" hidden>Aramanızla eşleşen mahalle bulunamadı.</p>
+      <p class="small muted neighborhood-source">Veri kaynağı · <a href="${esc(source.url)}">${esc(source.name)}</a></p>
+    </section>`;
+}
+
+function mountNeighborhoodCatalog() {
+  const search = $('neighborhood-search');
+  const district = $('neighborhood-district');
+  const groups = Array.from($('neighborhood-list').children, section => ({
+    section,
+    counter: section.querySelector('[data-neighborhood-count]'),
+    rows: Array.from(section.querySelectorAll('li'), row => [row, foldSearchText(row.textContent)]),
+  }));
+  function filter() {
+    const query = foldSearchText(search.value.trim());
+    let total = 0;
+    let districtsShown = 0;
+    for (const { section, counter, rows } of groups) {
+      const selected = !district?.value || district.value === section.dataset.district;
+      let matches = 0;
+      for (const [row, name] of rows) {
+        row.hidden = !selected || !name.includes(query);
+        if (!row.hidden) matches++;
+      }
+      counter.textContent = `${num(matches)} mahalle`;
+      section.hidden = matches === 0;
+      if (matches) {
+        districtsShown++;
+        if (query || district?.value) section.open = true;
+      }
+      total += matches;
+    }
+    $('neighborhood-count').textContent = `${num(districtsShown)} ilçe · ${num(total)} mahalle`;
+    $('neighborhood-empty').hidden = total !== 0;
+  }
+  search.addEventListener('input', filter);
+  district?.addEventListener('change', filter);
 }
 function reports() {
   const values = totals();
@@ -1672,11 +1925,11 @@ function securityInfo() {
 }
 function drafts() {
   const rows = state.projects.filter(project=>project.own && project.status==='draft');
-  return heading('VATANDAŞ PANELİ',site.title,'Kaydettiğin başvuruları gönder veya düzenle.') +
+  return heading('VATANDAŞ PANELİ',site.title,'Kaydettiğin başvuruları gönder veya düzenle.') + projectQuotaNotice() +
     `<div class="grid">${rows.map(project=>`<div>
       ${projectCard(project,false)}<div class="row actions">
         ${actionLink('/vatandas/projeler/yeni?adim=1&taslak='+encodeURIComponent(project.id),'Düzenle',true)}
-        <button data-act="submitDraft" data-id="${esc(project.id)}">Başvuruyu gönder</button>
+        <button data-act="submitDraft" data-id="${esc(project.id)}" ${state.annualProjects.remaining ? '' : 'disabled'}>Başvuruyu gönder</button>
         <button class="danger" data-act="deleteDraft" data-id="${esc(project.id)}">Taslağı sil</button>
       </div></div>`).join('')||'<div class="empty">Henüz taslak kaydı yok.</div>'}</div>`;
 }
@@ -1767,7 +2020,7 @@ function permissions() {
 function profile() {
   const own = state.projects.filter(project=>project.own && project.status !== 'draft');
   return heading('VATANDAŞ PANELİ','Profil ve bildirimler','Hesabının katılım durumunu ve projelerine gelen kararları incele.')+`
-    <div class="summary">${metric('Vatandaşlık','Doğrulanmış')}${metric('Başvurularım',num(own.length))}${metric('Pusula',state.submitted?'Onaylandı':'Onay bekliyor')}</div>
+    <div class="summary">${metric('Vatandaşlık','Doğrulanmış')}${metric('Kalan proje hakkı',num(state.annualProjects.remaining)+' / '+num(state.annualProjects.limit),String(state.annualProjects.year))}${metric('Kalan oy kredisi',num(state.voteCredits.remaining)+' / '+num(state.voteCredits.limit),state.submitted?'Pusula onaylandı':'Oylama dönemi')}</div>
     <div class="card"><h3>Proje bildirimleri</h3>
       ${own.filter(project=>project.note).map(project=>`<p><strong>${esc(project.title)}.</strong> ${esc(project.note)}</p>`).join('') || '<p>Henüz proje bildirimi yok.</p>'}
     </div>${site.path==='/vatandas/dashboard'?participationGuide():''}`;
@@ -1822,11 +2075,11 @@ const pages = {
   forbidden:statusPage, notFound:statusPage, maintenance:statusPage, applicationClosed:statusPage,
   votingClosed:statusPage, resultsPending:statusPage,
 };
-const staticPages = ['home','mayor','participatory','about','process','requirements','faq','applicationEntry','publicDistricts',
+const staticPages = ['home','mayor','participatory','about','process','requirements','faq','neighborhoods','applicationEntry','publicDistricts',
   'announcements','contact','privacy','kvkkApplication','privacyPolicy','cookiePolicy','termsOfUse','login','register','module','apiInfo','securityInfo','forbidden','notFound',
   'maintenance','applicationClosed','votingClosed','resultsPending'];
 const skipState = ['maintenance','forbidden','notFound'].includes(page);
-const primaryPublic = ['/', '/projeler', '/ilceler', '/surec', '/basvuru', '/oylama', '/acik-butce', '/iletisim'];
+const primaryPublic = ['/', '/projeler', '/ilceler', '/surec', '/basvuru', '/oylama', '/acik-butce', '/sss', '/iletisim'];
 
 function render() {
   document.title = site.title + ' · Bütçe Senin Ankara';
@@ -1836,17 +2089,20 @@ function render() {
   $('account-control').innerHTML = site.dashboard
     ? `<div class="row"><a class="account-button" href="${esc(site.dashboard)}">Panelim</a><button class="account-button" data-act="logout">Oturumu kapat</button></div>`
     : `<div class="row"><a class="account-button" href="/giris">Giriş Yap</a><a class="account-button" href="/kayit">Kayıt Ol</a></div>`;
-  $('nav').innerHTML = navigation.map(({path,title}) => `<a href="${esc(path)}" ${path===site.path?'aria-current="page"':''}>${esc(title)}</a>`).join('');
-  if (site.path === '/iletisim') $('nav').scrollLeft = $('nav').scrollWidth;
+  $('nav').innerHTML = navigation.map(({path,title}) => `<a href="${esc(path)}" ${path===site.path?'aria-current="page"':''}>${esc(path === '/sss' ? 'S.S.S.' : title)}</a>`).join('');
+  if (['/sss', '/iletisim'].includes(site.path)) $('nav').scrollLeft = $('nav').scrollWidth;
   $('footer-links').innerHTML = site.publicLinks.filter(link => !['/giris','/kayit'].includes(link.path))
     .map(({path,title}) => `<a href="${esc(path)}">${esc(title)}</a>`).join('');
   const status = !skipState && connectionMessage && !staticPages.includes(page)
     ? `<div class="notice" role="status">${esc(connectionMessage)} ${connectionMessage === 'MongoDB bağlantısı kurulamadı.' ? '<button class="secondary" data-act="refresh">Tekrar dene</button>' : ''}</div>`
     : '';
+  if ((page === 'faq' && $('faq-search')) || (page === 'neighborhoods' && $('neighborhood-catalog'))) return;
   const kvkkWasOpen = $('citizen-kvkk')?.open;
   const oldGuide = $('katilim-rehberi');
   const guideFocus = oldGuide?.contains(document.activeElement) ? document.activeElement : null;
   $('main').innerHTML = status + (state || staticPages.includes(page) ? pages[page]() : '');
+  $('faq-search')?.addEventListener('input', filterFaq);
+  if ($('neighborhood-catalog')) mountNeighborhoodCatalog();
   if (kvkkWasOpen && $('citizen-kvkk')) $('citizen-kvkk').open = true;
   const guide = $('katilim-rehberi');
   if (guide && oldGuide) {
@@ -1879,8 +2135,8 @@ document.addEventListener('click', event => {
     enrollmentSecret = '';
     return render();
   }
-  if (data.act === 'newCitizenQuestion') return refreshCitizenQuestion();
   if (data.act === 'verifyIdentity') return verifyCitizenIdentity();
+  if (data.act === 'newCitizenQuestion') return refreshCitizenQuestion();
   if (data.act === 'refresh') return refreshState();
   if (data.act === 'logout') return sendAuth('/api/v1/auth/logout', {});
   if (!state) return;

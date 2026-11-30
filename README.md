@@ -62,7 +62,7 @@ Yönetim ekranındaki Yetki Matrisi etkin MVP kapsamına göre 15 RBAC kodunu g�
 
 Sayfa envanteri `routes.js` içinde tutulur. Doğrudan panel bağlantısında sunucu oturumu ve rolü kontrol eder. `next` yalnızca tanımlı ve hesap rolüne uygun yerel panel yollarını kabul eder. Korunan API işlemleri ayrıca proje ve ilçe kapsamını denetler.
 
-Başvuru beş adımdır ve son adımda taslak olarak saklanabilir. Dosya ekleme sonraki modüle ayrıldı. İlçe alt sayfaları aynı şablonu ve kamuya açık proje kayıtlarını kullanır. Oylama yönetim tarafından kapatıldıktan sonra sonuçları ayrıca yayımlamak gerekir. API, yayımdan önce oy toplamlarını yönetim ön izlemesi kapsamında gösterir.
+Başvuru beş adımdır ve son adımda taslak olarak saklanabilir. Vatandaş hesabı Türkiye saatiyle bir takvim yılında en fazla 5 proje gönderebilir. Taslaklar gönderildiğinde kotadan düşer. Mevcut projeye yapılan revizyon aynı başvuru sayılır. Her oylama döneminde hesap başına 5 oy kredisi vardır. Her farklı proje 1 kredi kullanır ve pusula seçim bütçesi sınırına tabidir. Dosya ekleme sonraki modüle ayrıldı. İlçe alt sayfaları aynı şablonu ve kamuya açık proje kayıtlarını kullanır. Oylama yönetim tarafından kapatıldıktan sonra sonuçları ayrıca yayımlamak gerekir. API, yayımdan önce oy toplamlarını yönetim ön izlemesi kapsamında gösterir.
 
 API yazma istekleri geçerli oturum, aynı kaynak ve güncel kayıt sürümü gerektirir. İstek gövdesi `{ "revision": ..., "data": {...} }` biçimindedir. Sürümü öğrenmek için `GET /api/v1/state` kullanılabilir. `BSA_MAINTENANCE=1` platformu bakım sayfasına, `BSA_APPLICATIONS_CLOSED=1` başvuruları kapalı dönem sayfasına yönlendirir.
 
